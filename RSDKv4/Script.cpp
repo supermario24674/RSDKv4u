@@ -3663,16 +3663,26 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                     }
                     case VAR_OBJECTOUTOFBOUNDS: {
 #if !RETRO_REV00
-                        int boundX1_2P = -(0x200 << 16);
-                        int boundX2_2P = (0x200 << 16);
-                        int boundX3_2P = -(0x180 << 16);
-                        int boundX4_2P = (0x180 << 16);
+                        int boundX1_MULTIPLAYER = -(0x200 << 16);
+                        int boundX2_MULTIPLAYER = (0x200 << 16);
+                        int boundX3_MULTIPLAYER = -(0x180 << 16);
+                        int boundX4_MULTIPLAYER = (0x180 << 16);
 
-                        int boundY1_2P = -(0x180 << 16);
-                        int boundY2_2P = (0x180 << 16);
-                        int boundY3_2P = -(0x100 << 16);
-                        int boundY4_2P = (0x100 << 16);
+                        int boundY1_MULTIPLAYER = -(0x180 << 16);
+                        int boundY2_MULTIPLAYER = (0x180 << 16);
+                        int boundY3_MULTIPLAYER = -(0x100 << 16);
+                        int boundY4_MULTIPLAYER = (0x100 << 16);
 
+                        int boundY1_MULTIPLAYER = -(0x180 << 16);
+                        int boundY2_MULTIPLAYER = (0x180 << 16);
+                        int boundY3_MULTIPLAYER = -(0x100 << 16);
+                        int boundY4_MULTIPLAYER = (0x100 << 16);
+
+                        int boundY1_MULTIPLAYER = -(0x180 << 16);
+                        int boundY2_MULTIPLAYER = (0x180 << 16);
+                        int boundY3_MULTIPLAYER = -(0x100 << 16);
+                        int boundY4_MULTIPLAYER = (0x100 << 16);
+                        
                         Entity *entPtr = &objectEntityList[arrayVal];
                         int x          = entPtr->xpos >> 16;
                         int y          = entPtr->ypos >> 16;
@@ -3682,20 +3692,32 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 x = entPtr->xpos;
                                 y = entPtr->ypos;
 
-                                int boundL_P1 = objectEntityList[0].xpos + boundX3_2P;
-                                int boundR_P1 = objectEntityList[0].xpos + boundX4_2P;
-                                int boundT_P1 = objectEntityList[0].ypos + boundY3_2P;
-                                int boundB_P1 = objectEntityList[0].ypos + boundY4_2P;
+                                int boundL_P1 = objectEntityList[0].xpos + boundX3_MULTIPLAYER;
+                                int boundR_P1 = objectEntityList[0].xpos + boundX4_MULTIPLAYER;
+                                int boundT_P1 = objectEntityList[0].ypos + boundY3_MULTIPLAYER;
+                                int boundB_P1 = objectEntityList[0].ypos + boundY4_MULTIPLAYER;
 
-                                int boundL_P2 = objectEntityList[1].xpos + boundX3_2P;
-                                int boundR_P2 = objectEntityList[1].xpos + boundX4_2P;
-                                int boundT_P2 = objectEntityList[1].ypos + boundY3_2P;
-                                int boundB_P2 = objectEntityList[1].ypos + boundY4_2P;
+                                int boundL_P2 = objectEntityList[1].xpos + boundX3_MULTIPLAYER;
+                                int boundR_P2 = objectEntityList[1].xpos + boundX4_MULTIPLAYER;
+                                int boundT_P2 = objectEntityList[1].ypos + boundY3_MULTIPLAYER;
+                                int boundB_P2 = objectEntityList[1].ypos + boundY4_MULTIPLAYER;
+                                
+                                int boundL_P3 = objectEntityList[0].xpos + boundX3_MULTIPLAYER;
+                                int boundR_P3 = objectEntityList[0].xpos + boundX4_MULTIPLAYER;
+                                int boundT_P3 = objectEntityList[0].ypos + boundY3_MULTIPLAYER;
+                                int boundB_P3 = objectEntityList[0].ypos + boundY4_MULTIPLAYER;
+
+                                int boundL_P4 = objectEntityList[1].xpos + boundX3_MULTIPLAYER;
+                                int boundR_P4 = objectEntityList[1].xpos + boundX4_MULTIPLAYER;
+                                int boundT_P4 = objectEntityList[1].ypos + boundY3_MULTIPLAYER;
+                                int boundB_P4 = objectEntityList[1].ypos + boundY4_MULTIPLAYER;
 
                                 bool oobP1 = scriptEng.operands[i] = x <= boundL_P1 || x >= boundR_P1 || y <= boundT_P1 || y >= boundB_P1;
                                 bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2;
+                                bool oobP3 = scriptEng.operands[i] = x <= boundL_P3 || x >= boundR_P3 || y <= boundT_P3 || y >= boundB_P3;
+                                bool oobP4 = scriptEng.operands[i] = x <= boundL_P4 || x >= boundR_P4 || y <= boundT_P4 || y >= boundB_P4;
 
-                                scriptEng.operands[i] = oobP1 && oobP2;
+                                scriptEng.operands[i] = oobP1 && oobP2 && oobP3 && oobP4;
                             }
                             else {
                                 int boundL = xScrollOffset - OBJECT_BORDER_X3;
@@ -3711,20 +3733,32 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 x = entPtr->xpos;
                                 y = entPtr->ypos;
 
-                                int boundL_P1 = objectEntityList[0].xpos + boundX1_2P;
-                                int boundR_P1 = objectEntityList[0].xpos + boundX2_2P;
-                                int boundT_P1 = objectEntityList[0].ypos + boundY1_2P;
-                                int boundB_P1 = objectEntityList[0].ypos + boundY2_2P;
+                                int boundL_P1 = objectEntityList[0].xpos + boundX1_MULTIPLAYER;
+                                int boundR_P1 = objectEntityList[0].xpos + boundX2_MULTIPLAYER;
+                                int boundT_P1 = objectEntityList[0].ypos + boundY1_MULTIPLAYER;
+                                int boundB_P1 = objectEntityList[0].ypos + boundY2_MULTIPLAYER;
 
-                                int boundL_P2 = objectEntityList[1].xpos + boundX1_2P;
-                                int boundR_P2 = objectEntityList[1].xpos + boundX2_2P;
-                                int boundT_P2 = objectEntityList[1].ypos + boundY1_2P;
-                                int boundB_P2 = objectEntityList[1].ypos + boundY2_2P;
+                                int boundL_P2 = objectEntityList[1].xpos + boundX1_MULTIPLAYER;
+                                int boundR_P2 = objectEntityList[1].xpos + boundX2_MULTIPLAYER;
+                                int boundT_P2 = objectEntityList[1].ypos + boundY1_MULTIPLAYER;
+                                int boundB_P2 = objectEntityList[1].ypos + boundY2_MULTIPLAYER;
 
+                                int boundL_P3 = objectEntityList[0].xpos + boundX1_MULTIPLAYER;
+                                int boundR_P3 = objectEntityList[0].xpos + boundX2_MULTIPLAYER;
+                                int boundT_P3 = objectEntityList[0].ypos + boundY1_MULTIPLAYER;
+                                int boundB_P3 = objectEntityList[0].ypos + boundY2_MULTIPLAYER;
+                                
+                                int boundL_P4 = objectEntityList[1].xpos + boundX1_MULTIPLAYER;
+                                int boundR_P4 = objectEntityList[1].xpos + boundX2_MULTIPLAYER;
+                                int boundT_P4 = objectEntityList[1].ypos + boundY1_MULTIPLAYER;
+                                int boundB_P4 = objectEntityList[1].ypos + boundY2_MULTIPLAYER;
+                                
                                 bool oobP1 = scriptEng.operands[i] = x <= boundL_P1 || x >= boundR_P1 || y <= boundT_P1 || y >= boundB_P1;
                                 bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2;
+                                bool oobP3 = scriptEng.operands[i] = x <= boundL_P3 || x >= boundR_P3 || y <= boundT_P3 || y >= boundB_P3;
+                                bool oobP4 = scriptEng.operands[i] = x <= boundL_P4 || x >= boundR_P4 || y <= boundT_P4 || y >= boundB_P4;
 
-                                scriptEng.operands[i] = oobP1 && oobP2;
+                                scriptEng.operands[i] = oobP1 && oobP2 && oobP3 && oobP4;
                             }
                             else {
                                 int boundL = xScrollOffset - OBJECT_BORDER_X1;
