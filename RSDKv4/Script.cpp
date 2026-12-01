@@ -3678,7 +3678,7 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         int y          = entPtr->ypos >> 16;
 
                         if (entPtr->priority == PRIORITY_BOUNDS_SMALL || entPtr->priority == PRIORITY_ACTIVE_SMALL) {
-                            if (stageMode == STAGEMODE_2P) {
+                            if (stageMode == STAGEMODE_MULTIPLAYER) {
                                 x = entPtr->xpos;
                                 y = entPtr->ypos;
 
@@ -3707,7 +3707,7 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                             }
                         }
                         else {
-                            if (stageMode == STAGEMODE_2P) {
+                            if (stageMode == STAGEMODE_MULTIPLAYER) {
                                 x = entPtr->xpos;
                                 y = entPtr->ypos;
 
