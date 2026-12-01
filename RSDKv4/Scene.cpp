@@ -345,7 +345,7 @@ void ProcessStage(void)
             break;
 
 #if !RETRO_REV00
-        case STAGEMODE_2P:
+        case STAGEMODE_MULTIPLAYER:
             drawStageGFXHQ = false;
             if (fadeMode > 0)
                 fadeMode--;
@@ -355,7 +355,7 @@ void ProcessStage(void)
             CheckKeyDown(&keyDown);
             CheckKeyPress(&keyPress);
             if (pauseEnabled && keyPress.start) {
-                stageMode = STAGEMODE_2P_STEP;
+                stageMode = STAGEMODE_MULTIPLAYER_STEP;
                 PauseSound();
             }
 
