@@ -45,7 +45,7 @@ enum StageModes {
     STAGEMODE_FROZEN,
 
 #if !RETRO_REV00
-    STAGEMODE_2P,
+    STAGEMODE_MULTIPLAYER,
 #endif
 
     STAGEMODE_NORMAL_STEP,
@@ -53,7 +53,7 @@ enum StageModes {
     STAGEMODE_FROZEN_STEP,
 
 #if !RETRO_REV00
-    STAGEMODE_2P_STEP,
+    STAGEMODE_MULTIPLAYER_STEP,
 #endif
 };
 
