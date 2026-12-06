@@ -10,6 +10,7 @@ struct NativeEntity_MultiplayerButton : NativeEntityBase {
     float y;
     float z;
     MeshInfo *meshVS;
+    MeshInfo *meshCOMPETITION;
     float angle;
     float scale;
     byte textureCircle;
