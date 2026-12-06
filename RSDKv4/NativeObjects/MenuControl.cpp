@@ -324,7 +324,7 @@ void MenuControl_Main(void *objPtr)
                         button->g                                      = 0xFF;
                         self->buttons[self->buttonID]->labelPtr->state = TEXTLABEL_STATE_NONE;
                         self->backButton->visible                      = true;
-                        if (Engine.gameType == GAME_SONIC1)
+                        if (Engine.gameType == GAME_SONIC2)
                             SetGlobalVariableByName("options.vsMode", false);
                         else
                             SetGlobalVariableByName("options.competition", false);
