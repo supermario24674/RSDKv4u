@@ -6,6 +6,7 @@ void MultiplayerButton_Create(void *objPtr)
     self->textureCircle = LoadTexture("Data/Game/Menu/Circle.png", TEXFMT_RGBA4444);
 
     int texture            = LoadTexture("Data/Game/Menu/Intro.png", TEXFMT_RGBA4444);
+    self->meshVS           = LoadMesh("Data/Game/Models/2PVS.bin", texture);
     self->meshVS           = LoadMesh("Data/Game/Models/VSMODE.bin", texture);
     self->meshCOMPETITION           = LoadMesh("Data/Game/Models/COMPETITION.bin", texture);
     self->x                = 0.0;
@@ -19,6 +20,7 @@ void MultiplayerButton_Create(void *objPtr)
     self->labelPtr->scale  = 0.15;
     self->labelPtr->alpha  = 0;
     self->labelPtr->state  = TEXTLABEL_STATE_IDLE;
+    SetStringToFont(self->labelPtr->text, str2PlayerVS, FONT_HEADING);
     SetStringToFont(self->labelPtr->text, strVSMODE, FONT_HEADING);
     SetStringToFont(self->labelPtr->text, strCOMPETITION, FONT_HEADING);
     self->labelPtr->alignPtr(self->labelPtr, ALIGN_CENTER);
