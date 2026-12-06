@@ -69,6 +69,9 @@ const char variableNames[][0x20] = {
     "temp5",
     "temp6",
     "temp7",
+    "temp8",
+    "temp9",
+    "temp10",
     "checkResult",
     "arrayPos0",
     "arrayPos1",
@@ -188,6 +191,22 @@ const char variableNames[][0x20] = {
     "object.value45",
     "object.value46",
     "object.value47",
+    "object.value48",
+    "object.value49",
+    "object.value50",
+    "object.value51",
+    "object.value52",
+    "object.value53",
+    "object.value54",
+    "object.value55",
+    "object.value56",
+    "object.value57",
+    "object.value58",
+    "object.value59",
+    "object.value60",
+    "object.value61",
+    "object.value62",
+    "object.value63",
 
     // Stage Properties
     "stage.state",
@@ -331,16 +350,10 @@ const char variableNames[][0x20] = {
     "engine.onlineActive",
     "engine.sfxVolume",
     "engine.bgmVolume",
-#if RETRO_REV00
     "engine.platformID",
-#endif
     "engine.trialMode",
-#if !RETRO_REV00
     "engine.deviceType",
-#endif
 
-// Extras
-#if RETRO_REV03
     "screen.currentID",
     "camera.enabled",
     "camera.target",
@@ -348,7 +361,6 @@ const char variableNames[][0x20] = {
     "camera.xpos",
     "camera.ypos",
     "camera.adjustY",
-#endif
 
 // Haptics
 #if RETRO_USE_HAPTICS
@@ -579,6 +591,12 @@ ScriptVariableInfo scriptValueList[SCRIPT_VAR_COUNT] = {
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "SPECIAL_STAGE", "3"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_1", "0"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_2", "1"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_3", "2"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_4", "3"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_5", "4"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_6", "5"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_7", "6"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "MENU_8", "7"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "C_TOUCH", "0"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "C_SOLID", "1"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "C_SOLID2", "2"),
@@ -590,9 +608,11 @@ ScriptVariableInfo scriptValueList[SCRIPT_VAR_COUNT] = {
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "FX_FLIP", "5"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "FACING_LEFT", "1"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "FACING_RIGHT", "0"),
-#if !RETRO_REV00
-    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_2P_MODE", "4"),
-#endif
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_MULTIPLAYER_MODE", "4"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_RUNNING_STEP", "5"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_PAUSED_STEP", "6"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_FROZEN_STEP", "7"),
+    ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_MULTIPLAYER_MODE_STEP", "8"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_FROZEN", "3"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_PAUSED", "2"),
     ScriptVariableInfo(VAR_ALIAS, ACCESS_PUBLIC, "STAGE_RUNNING", "1"),
