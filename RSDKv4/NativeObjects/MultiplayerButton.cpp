@@ -19,7 +19,8 @@ void MultiplayerButton_Create(void *objPtr)
     self->labelPtr->scale  = 0.15;
     self->labelPtr->alpha  = 0;
     self->labelPtr->state  = TEXTLABEL_STATE_IDLE;
-    SetStringToFont(self->labelPtr->text, str2PlayerVS, FONT_HEADING);
+    SetStringToFont(self->labelPtr->text, strVSMODE, FONT_HEADING);
+    SetStringToFont(self->labelPtr->text, strCOMPETITION, FONT_HEADING);
     self->labelPtr->alignPtr(self->labelPtr, ALIGN_CENTER);
 }
 void MultiplayerButton_Main(void *objPtr)
