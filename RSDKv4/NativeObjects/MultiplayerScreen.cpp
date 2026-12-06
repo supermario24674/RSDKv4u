@@ -917,7 +917,7 @@ void MultiplayerScreen_Main(void *objPtr)
 
             ServerPacket send;
             send.header = CL_REQUEST_CODE;
-            if (Engine.gameType == GAME_SONIC1)
+            if (Engine.gameType == GAME_SONIC1) {
                 // send over a preferred roomcode style
                 if (!competitionGameLength)
                     competitionGameLength = 4;
@@ -926,7 +926,8 @@ void MultiplayerScreen_Main(void *objPtr)
                 send.data.multiData.type    = 0x00000FF0;
                 send.data.multiData.data[0] = (competitionGameLength << 4) | (competitionItemMode << 8);
                 competitionPlayerID                  = 0; // we are... Big Host
-            else
+            }
+            else {
                 // send over a preferred roomcode style
                 if (!vsGameLength)
                     vsGameLength = 4;
@@ -935,7 +936,7 @@ void MultiplayerScreen_Main(void *objPtr)
                 send.data.multiData.type    = 0x00000FF0;
                 send.data.multiData.data[0] = (vsGameLength << 4) | (vsItemMode << 8);
                 vsPlayerID                  = 0; // we are... Big Host
-            
+            }
             SendServerPacket(send, true);
             break;
         }
