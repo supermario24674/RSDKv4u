@@ -175,6 +175,16 @@ void MultiplayerScreen_Create(void *objPtr)
     SetStringToFont8(self->codeLabel[2]->text, "WAITING FOR 2P...", self->codeLabel[2]->fontID);
     self->codeLabel[2]->alignPtr(self->codeLabel[2], ALIGN_CENTER);
 
+    self->codeLabel[3]->y     = 48.0f;
+    self->codeLabel[3]->scale = 0.20f;
+    SetStringToFont8(self->codeLabel[3]->text, "WAITING FOR 3P...", self->codeLabel[3]->fontID);
+    self->codeLabel[3]->alignPtr(self->codeLabel[3], ALIGN_CENTER);
+
+    self->codeLabel[4]->y     = 48.0f;
+    self->codeLabel[4]->scale = 0.20f;
+    SetStringToFont8(self->codeLabel[4]->text, "WAITING FOR 4P...", self->codeLabel[4]->fontID);
+    self->codeLabel[4]->alignPtr(self->codeLabel[4], ALIGN_CENTER);
+
     char codeBuf[0x8];
     sprintf(codeBuf, "%X", 0);
 
