@@ -538,10 +538,19 @@ void MultiplayerScreen_Main(void *objPtr)
             }
             else {
                 // listen.
-                if (Engine.gameMode != ENGINE_WAIT2PVS) {
-                    self->buttons[MULTIPLAYERSCREEN_BUTTON_JOINROOM]->state = PUSHBUTTON_STATE_UNSELECTED; // HAck
-                    self->selectedButton                                    = MULTIPLAYERSCREEN_BUTTON_JOINROOM;
-                    self->state                                             = MULTIPLAYERSCREEN_STATE_ACTION;
+                if (Engine.gameType == GAME_SONIC1) {
+                    if (Engine.gameMode != ENGINE_WAITCOMPETITION) {
+                        self->buttons[MULTIPLAYERSCREEN_BUTTON_JOINROOM]->state = PUSHBUTTON_STATE_UNSELECTED; // HAck
+                        self->selectedButton                                    = MULTIPLAYERSCREEN_BUTTON_JOINROOM;
+                        self->state                                             = MULTIPLAYERSCREEN_STATE_ACTION;
+                    }
+                    else {
+                        if (Engine.gameMode != ENGINE_WAITVSMODE) {
+                            self->buttons[MULTIPLAYERSCREEN_BUTTON_JOINROOM]->state = PUSHBUTTON_STATE_UNSELECTED; // HAck
+                            self->selectedButton                                    = MULTIPLAYERSCREEN_BUTTON_JOINROOM;
+                            self->state                                             = MULTIPLAYERSCREEN_STATE_ACTION;
+                        }
+                    }
                 }
             }
 
@@ -908,15 +917,25 @@ void MultiplayerScreen_Main(void *objPtr)
 
             ServerPacket send;
             send.header = CL_REQUEST_CODE;
-            // send over a preferred roomcode style
-            if (!vsGameLength)
-                vsGameLength = 4;
-            if (!vsItemMode)
-                vsItemMode = 1;
-            send.data.multiData.type    = 0x00000FF0;
-            send.data.multiData.data[0] = (vsGameLength << 4) | (vsItemMode << 8);
-            vsPlayerID                  = 0; // we are... Big Host
-
+            if (Engine.gameType == GAME_SONIC1)
+                // send over a preferred roomcode style
+                if (!competitionGameLength)
+                    competitionGameLength = 4;
+                if (!competitionItemMode)
+                    competitionItemMode = 1;
+                send.data.multiData.type    = 0x00000FF0;
+                send.data.multiData.data[0] = (competitionGameLength << 4) | (competitionItemMode << 8);
+                competitionPlayerID                  = 0; // we are... Big Host
+            else
+                // send over a preferred roomcode style
+                if (!vsGameLength)
+                    vsGameLength = 4;
+                if (!vsItemMode)
+                    vsItemMode = 1;
+                send.data.multiData.type    = 0x00000FF0;
+                send.data.multiData.data[0] = (vsGameLength << 4) | (vsItemMode << 8);
+                vsPlayerID                  = 0; // we are... Big Host
+            
             SendServerPacket(send, true);
             break;
         }
