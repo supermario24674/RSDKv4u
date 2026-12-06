@@ -325,6 +325,7 @@ void MenuControl_Main(void *objPtr)
                         self->buttons[self->buttonID]->labelPtr->state = TEXTLABEL_STATE_NONE;
                         self->backButton->visible                      = true;
                         SetGlobalVariableByName("options.vsMode", false);
+                        SetGlobalVariableByName("options.competition", false);
                         CREATE_ENTITY(SaveSelect);
                         break;
 
@@ -343,6 +344,7 @@ void MenuControl_Main(void *objPtr)
                         SetGlobalVariableByName("options.saveSlot", 0);
                         SetGlobalVariableByName("options.gameMode", 0);
                         SetGlobalVariableByName("options.vsMode", 0);
+                        SetGlobalVariableByName("options.competition", 0);
                         SetGlobalVariableByName("player.lives", 3);
                         SetGlobalVariableByName("player.score", 0);
                         SetGlobalVariableByName("player.scoreBonus", 50000);
@@ -355,12 +357,16 @@ void MenuControl_Main(void *objPtr)
                         if (Engine.onlineActive) {
 #if !RETRO_USE_ORIGINAL_CODE
                             BackupNativeObjects();
-                            int id = GetSceneID(STAGELIST_PRESENTATION, "2P VS");
+                            int id = GetSceneID(STAGELIST_PRESENTATION, "VS MODE");
                             if (id == -1)
                                 id = 3;
                             InitStartingStage(STAGELIST_PRESENTATION, id, 0);
 #else
-                            InitStartingStage(STAGELIST_PRESENTATION, 3, 0);
+                            BackupNativeObjects();
+                            int id = GetSceneID(STAGELIST_PRESENTATION, "COMPETITION");
+                            if (id == -1)
+                                id = 3;
+                            InitStartingStage(STAGELIST_PRESENTATION, id, 0);
 #endif
                             CREATE_ENTITY(FadeScreen);
                         }
