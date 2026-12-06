@@ -324,8 +324,10 @@ void MenuControl_Main(void *objPtr)
                         button->g                                      = 0xFF;
                         self->buttons[self->buttonID]->labelPtr->state = TEXTLABEL_STATE_NONE;
                         self->backButton->visible                      = true;
-                        SetGlobalVariableByName("options.vsMode", false);
-                        SetGlobalVariableByName("options.competition", false);
+                        if (Engine.gameType == GAME_SONIC1)
+                            SetGlobalVariableByName("options.vsMode", false);
+                        else
+                            SetGlobalVariableByName("options.competition", false);
                         CREATE_ENTITY(SaveSelect);
                         break;
 
