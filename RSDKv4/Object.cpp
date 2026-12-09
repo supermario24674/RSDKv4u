@@ -232,61 +232,19 @@ void ProcessFrozenObjects()
         }
     }
 }
-void ProcessMULTIPLAYERObjects()
+void Process2PObjects()
 {
     for (int i = 0; i < DRAWLAYER_COUNT; ++i) drawListEntries[i].listSize = 0;
-    case PRIORITY_BORDER_TOP:
-        int boundX1 = -(0x200 << 16);
-        int boundX2 = (0x200 << 16);
-        int boundX3 = -(0x180 << 16);
-        int boundX4 = (0x180 << 16);
-
-        int boundY1 = -(0x180 << 16);
-        int boundY2 = (0x180 << 16);
-        int boundY3 = -(0x100 << 16);
-        int boundY4 = (0x100 << 16);
-        break;
     
-    case PRIORITY_BORDER_BOTTOM:
-        int boundX1 = -(0x200 << 16);
-        int boundX2 = (0x200 << 16);
-        int boundX3 = -(0x180 << 16);
-        int boundX4 = (0x180 << 16);
+    int boundX1 = -(0x200 << 16);
+    int boundX2 = (0x200 << 16);
+    int boundX3 = -(0x180 << 16);
+    int boundX4 = (0x180 << 16);
 
-        int boundY1 = -(0x180 << 16);
-        int boundY2 = (0x180 << 16);
-        int boundY3 = -(0x100 << 16);
-        int boundY4 = (0x100 << 16);
-        break;
-
-    case PRIORITY_BORDER_TOPLEFT:
-        int boundX1 = 0;
-        int boundX2 = (0x200 << 16);
-        int boundY1 = 0;
-        int boundY2 = (0x180 << 16);
-        break;
-
-    case PRIORITY_BORDER_TOPRIGHT:
-        int boundX1 = -(0x200 << 16);
-        int boundX2 = 0;
-        int boundY1 = 0;
-        int boundY2 = (0x180 << 16);
-        break;
-
-    case PRIORITY_BORDER_BOTTOMLEFT:
-        int boundX1 = 0;
-        int boundX2 = (0x200 << 16);
-        int boundY1 = -(0x180 << 16);
-        int boundY2 = 0;
-        break;
-
-    case PRIORITY_BORDER_BOTTOMRIGHT:
-        int boundX1 = -(0x200 << 16);
-        int boundX2 = 0;
-        int boundY1 = -(0x180 << 16);
-        int boundY2 = 0;
-        break;
-    
+    int boundY1 = -(0x180 << 16);
+    int boundY2 = (0x180 << 16);
+    int boundY3 = -(0x100 << 16);
+    int boundY4 = (0x100 << 16);   
 
     for (objectEntityPos = 0; objectEntityPos < ENTITY_COUNT; ++objectEntityPos) {
         processObjectFlag[objectEntityPos] = false;
@@ -303,20 +261,12 @@ void ProcessMULTIPLAYERObjects()
         Entity *entityP2 = &objectEntityList[1];
         int XPosP2       = entityP2->xpos;
         int YPosP2       = entityP2->ypos;
-        Entity *entityP3 = &objectEntityList[2];
-        int XPosP3       = entityP3->xpos;
-        int YPosP3       = entityP3->ypos;
-        Entity *entityP4 = &objectEntityList[3];
-        int XPosP4       = entityP4->xpos;
-        int YPosP4       = entityP4->ypos;
         
         switch (entity->priority) {
             case PRIORITY_BOUNDS:
                 processObjectFlag[objectEntityPos] = x > XPosP1 + boundX1 && x < XPosP1 + boundX2 && y > YPosP1 + boundY1 && y < YPosP1 + boundY2;
                 if (!processObjectFlag[objectEntityPos]) {
-                    processObjectFlag[objectEntityPos] = x > XPosP2 + boundX1 && x < XPosP2 + boundX2 && y > YPosP2 + boundY1 && y < YPosP2 + boundY2;
-                    processObjectFlag[objectEntityPos] = x > XPosP3 + boundX1 && x < XPosP3 + boundX2 && y > YPosP3 + boundY1 && y < YPosP3 + boundY2;
-                    processObjectFlag[objectEntityPos] = x > XPosP4 + boundX1 && x < XPosP4 + boundX2 && y > YPosP4 + boundY1 && y < YPosP4 + boundY2;
+                    processObjectFlag[objectEntityPos] = x > XPosP2 + boundX1 && x < XPosP2 + boundX2 && y > YPosP2 + boundY1 && y < YPosP2 + boundY2
                 }
                 break;
 
@@ -328,8 +278,6 @@ void ProcessMULTIPLAYERObjects()
                 processObjectFlag[objectEntityPos] = x > XPosP1 + boundX1 && x < XPosP1 + boundX2;
                 if (!processObjectFlag[objectEntityPos]) {
                     processObjectFlag[objectEntityPos] = x > XPosP2 + boundX1 && x < XPosP2 + boundX2;
-                    processObjectFlag[objectEntityPos] = x > XPosP3 + boundX1 && x < XPosP3 + boundX2;
-                    processObjectFlag[objectEntityPos] = x > XPosP4 + boundX1 && x < XPosP4 + boundX2;
                 }
                 break;
 
@@ -337,8 +285,6 @@ void ProcessMULTIPLAYERObjects()
                 processObjectFlag[objectEntityPos] = x > XPosP1 + boundX1 && x < XPosP1 + boundX2;
                 if (!processObjectFlag[objectEntityPos]) {
                     processObjectFlag[objectEntityPos] = x > XPosP2 + boundX1 && x < XPosP2 + boundX2;
-                    processObjectFlag[objectEntityPos] = x > XPosP3 + boundX1 && x < XPosP3 + boundX2
-                    processObjectFlag[objectEntityPos] = x > XPosP4 + boundX1 && x < XPosP4 + boundX2
                 }
 
                 if (!processObjectFlag[objectEntityPos])
