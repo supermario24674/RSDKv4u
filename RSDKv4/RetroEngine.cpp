@@ -366,7 +366,8 @@ void RetroEngine::Init()
                         SetGlobalVariableByName("stage.player2Enabled", 0);
                         SetGlobalVariableByName("lampPostID", 0); // For S1
                         SetGlobalVariableByName("starPostID", 0); // For S2
-                        SetGlobalVariableByName("options.vsMode", 0);
+                        SetGlobalVariableByName("options.vsMode", 0); // For S2
+                        SetGlobalVariableByName("options.competition", 0); // For S1
 
                         SetGlobalVariableByName("specialStage.nextZone", 0);
                         InitStartingStage(STAGELIST_REGULAR, 0, 0);
@@ -385,7 +386,8 @@ void RetroEngine::Init()
                         SetGlobalVariableByName("stage.player2Enabled", saveGame->files[slot].characterID == 3);
                         SetGlobalVariableByName("lampPostID", 0); // For S1
                         SetGlobalVariableByName("starPostID", 0); // For S2
-                        SetGlobalVariableByName("options.vsMode", 0);
+                        SetGlobalVariableByName("options.vsMode", 0); // For S2
+                        SetGlobalVariableByName("options.competition", 0); // For S1
 
                         int nextStage = saveGame->files[slot].stageID;
                         if (nextStage >= 0x80) {
