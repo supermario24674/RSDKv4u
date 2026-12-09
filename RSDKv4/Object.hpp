@@ -156,9 +156,7 @@ void ProcessStartupObjects();
 void ProcessObjects();
 void ProcessPausedObjects();
 void ProcessFrozenObjects();
-#if !RETRO_REV00
-void Process2PObjects();
-#endif
+void ProcessMULTIPLAYERObjects();
 
 void SetObjectTypeName(const char *objectName, int objectID);
 
