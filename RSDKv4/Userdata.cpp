@@ -1761,7 +1761,7 @@ void Connect2PVS(int *gameLength, int *itemMode)
     matchValueReadPos      = 0;
     matchValueWritePos     = 0;
 #if RETRO_USE_NETWORKING
-    Engine.gameMode = ENGINE_CONNECT2PVS;
+    Engine.gameMode = ENGINE_CONNECTMULTIPLAYER;
 #endif
     // PauseSound();
     // actual connection code
