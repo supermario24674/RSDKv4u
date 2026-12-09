@@ -232,7 +232,6 @@ void ProcessFrozenObjects()
         }
     }
 }
-#if !RETRO_REV00
 void ProcessMULTIPLAYERObjects()
 {
     for (int i = 0; i < DRAWLAYER_COUNT; ++i) drawListEntries[i].listSize = 0;
@@ -261,31 +260,31 @@ void ProcessMULTIPLAYERObjects()
         break;
 
     case PRIORITY_BORDER_TOPLEFT:
-        boundX1 = 0;
-        boundX2 = (0x200 << 16);
-        boundY1 = 0;
-        boundY2 = (0x180 << 16);
+        int boundX1 = 0;
+        int boundX2 = (0x200 << 16);
+        int boundY1 = 0;
+        int boundY2 = (0x180 << 16);
         break;
 
     case PRIORITY_BORDER_TOPRIGHT:
-        boundX1 = -(0x200 << 16);
-        boundX2 = 0;
-        boundY1 = 0;
-        boundY2 = (0x180 << 16);
+        int boundX1 = -(0x200 << 16);
+        int boundX2 = 0;
+        int boundY1 = 0;
+        int boundY2 = (0x180 << 16);
         break;
 
     case PRIORITY_BORDER_BOTTOMLEFT:
-        boundX1 = 0;
-        boundX2 = (0x200 << 16);
-        boundY1 = -(0x180 << 16);
-        boundY2 = 0;
+        int boundX1 = 0;
+        int boundX2 = (0x200 << 16);
+        int boundY1 = -(0x180 << 16);
+        int boundY2 = 0;
         break;
 
     case PRIORITY_BORDER_BOTTOMRIGHT:
-        boundX1 = -(0x200 << 16);
-        boundX2 = 0;
-        boundY1 = -(0x180 << 16);
-        boundY2 = 0;
+        int boundX1 = -(0x200 << 16);
+        int boundX2 = 0;
+        int boundY1 = -(0x180 << 16);
+        int boundY2 = 0;
         break;
     
 
@@ -338,6 +337,8 @@ void ProcessMULTIPLAYERObjects()
                 processObjectFlag[objectEntityPos] = x > XPosP1 + boundX1 && x < XPosP1 + boundX2;
                 if (!processObjectFlag[objectEntityPos]) {
                     processObjectFlag[objectEntityPos] = x > XPosP2 + boundX1 && x < XPosP2 + boundX2;
+                    processObjectFlag[objectEntityPos] = x > XPosP3 + boundX1 && x < XPosP3 + boundX2
+                    processObjectFlag[objectEntityPos] = x > XPosP4 + boundX1 && x < XPosP4 + boundX2
                 }
 
                 if (!processObjectFlag[objectEntityPos])
@@ -385,7 +386,6 @@ void ProcessMULTIPLAYERObjects()
         }
     }
 }
-#endif
 
 void SetObjectTypeName(const char *objectName, int objectID)
 {
