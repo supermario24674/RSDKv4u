@@ -82,6 +82,36 @@ extern GLuint framebufferHiRes;
 extern GLuint renderbufferHiRes;
 #endif
 
+void SetScreenSize(uint8 screenID, uint16 width, uint16 height);
+
+inline void AddCamera(Vector2 *targetPos, int32 offsetX, int32 offsetY, bool32 worldRelative)
+{
+    if (cameraCount < CAMERA_COUNT) {
+        cameras[cameraCount].targetPos     = targetPos;
+        cameras[cameraCount].offset.x      = offsetX;
+        cameras[cameraCount].offset.y      = offsetY;
+        cameras[cameraCount].worldRelative = worldRelative;
+
+        ++cameraCount;
+    }
+}
+
+inline void ClearCameras() { cameraCount = 0; }
+
+inline void SetClipBounds(uint8 screenID, int32 x1, int32 y1, int32 x2, int32 y2)
+{
+    ScreenInfo *screen;
+
+    if (screenID < SCREEN_COUNT) {
+        screen = &screens[screenID];
+
+        screen->clipBound_X1 = CLAMP(x1, 0, screen->size.x);
+        screen->clipBound_Y1 = CLAMP(y1, 0, screen->size.y);
+        screen->clipBound_X2 = CLAMP(x2, 0, screen->size.x);
+        screen->clipBound_Y2 = CLAMP(y2, 0, screen->size.y);
+    }
+}
+
 int InitRenderDevice();
 void FlipScreen();
 void ReleaseRenderDevice(bool refresh = false);
