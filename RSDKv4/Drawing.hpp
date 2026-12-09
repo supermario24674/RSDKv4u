@@ -2,6 +2,14 @@
 #define DRAWING_H
 
 #define SURFACE_COUNT (24)
+
+#ifndef SCREEN_COUNT
+#define SCREEN_COUNT (4)
+#else
+#define SCREEN_COUNT (2)
+#endif
+#define CAMERA_COUNT (4)
+
 #define GFXDATA_SIZE  (0x800 * 0x800)
 
 #if RETRO_REV03
