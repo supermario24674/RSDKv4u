@@ -107,16 +107,16 @@ void RetroGameLoop_Main(void *objPtr)
             break;
 
 #if !RETRO_USE_ORIGINAL_CODE && RETRO_USE_NETWORKING
-        case ENGINE_CONNECT2PVS: {
+        case ENGINE_CONNECTMULTIPLATER: {
             CREATE_ENTITY(MultiplayerScreen)->bg = CREATE_ENTITY(MenuBG);
             NativeEntity_FadeScreen *fade        = CREATE_ENTITY(FadeScreen);
             fade->state                          = FADESCREEN_STATE_FADEIN;
             fade->delay                          = 1.5;
             fade->fadeSpeed                      = 1.0;
-            Engine.gameMode                      = ENGINE_WAIT2PVS;
+            Engine.gameMode                      = ENGINE_WAITMULTIPLAYER;
             break;
         }
-        case ENGINE_WAIT2PVS:
+        case ENGINE_WAITMULTIPLAYER:
             // wait for vs response
             if (dcError)
                 CREATE_ENTITY(MultiplayerHandler);
