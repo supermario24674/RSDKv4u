@@ -103,7 +103,19 @@ enum ObjectPriority {
     // Same as PRIORITY_BOUNDS, but uses the smaller bounds (32px off screen rather than the normal 128)
     PRIORITY_BOUNDS_SMALL,
     // Same as PRIORITY_ACTIVE, but uses the smaller bounds in object.outOfBounds
-    PRIORITY_ACTIVE_SMALL
+    PRIORITY_ACTIVE_SMALL,
+    // Mania's Multiplayer Shit.
+    VS_BORDER_TOP,
+    // Same as VS_BORDER_TOP but for the Bottom.
+    VS_BORDER_BOTTOM
+    // Same as VS_BORDER_BOTTOM but for the Top left.
+    VS_BORDER_TOPLEFT,
+    // Same as VS_BORDER_TOPLEFT but for the Top right.
+    VS_BORDER_TOPRIGHT,
+    // Same as VS_BORDER_TOPRIGHT but for the Bottom left.
+    VS_BORDER_BOTTOMLEFT,
+    // Same as VS_BORDER_BOTTOMLEFT but for the Bottom right.
+    VS_BORDER_BOTTOMRIGHT
 };
 
 // Native Objects
