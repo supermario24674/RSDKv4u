@@ -274,8 +274,8 @@ enum RetroStates {
 
 #if !RETRO_USE_ORIGINAL_CODE && RETRO_USE_NETWORKING
     // Custom GameModes (required to make some features work)
-    ENGINE_CONNECT2PVS = 0x80,
-    ENGINE_WAIT2PVS    = 0x81,
+    ENGINE_CONNECTMULTIPLATER = 0x80,
+    ENGINE_WAITMULTIPLAYER    = 0x81,
 #endif
 #if RETRO_USE_MOD_LOADER
     ENGINE_INITMODMENU = 0x82,
