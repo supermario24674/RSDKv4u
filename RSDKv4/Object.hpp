@@ -103,19 +103,7 @@ enum ObjectPriority {
     // Same as PRIORITY_BOUNDS, but uses the smaller bounds (32px off screen rather than the normal 128)
     PRIORITY_BOUNDS_SMALL,
     // Same as PRIORITY_ACTIVE, but uses the smaller bounds in object.outOfBounds
-    PRIORITY_ACTIVE_SMALL,
-    // Mania's Multiplayer Shit.
-    PRIORITY_BORDER_TOP,
-    // Same as PRIORITY_BORDER_TOP but for the Bottom.
-    PRIORITY_BORDER_BOTTOM,
-    // Same as PRIORITY_BORDER_BOTTOM but for the Top left.
-    PRIORITY_BORDER_TOPLEFT,
-    // Same as PRIORITY_BORDER_TOPLEFT but for the Top right.
-    PRIORITY_BORDER_TOPRIGHT,
-    // Same as PRIORITY_BORDER_TOPRIGHT but for the Bottom left.
-    PRIORITY_BORDER_BOTTOMLEFT,
-    // Same as PRIORITY_BORDER_BOTTOMLEFT but for the Bottom right.
-    PRIORITY_BORDER_BOTTOMRIGHT
+    PRIORITY_ACTIVE_SMALL
 };
 
 // Native Objects
@@ -156,7 +144,7 @@ void ProcessStartupObjects();
 void ProcessObjects();
 void ProcessPausedObjects();
 void ProcessFrozenObjects();
-void ProcessMULTIPLAYERObjects();
+void Process2PObjects();
 
 void SetObjectTypeName(const char *objectName, int objectID);
 
