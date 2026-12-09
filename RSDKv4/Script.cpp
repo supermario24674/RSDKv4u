@@ -3725,7 +3725,7 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 bool oobP1 = scriptEng.operands[i] = x <= boundL_P1 || x >= boundR_P1 || y <= boundT_P1 || y >= boundB_P1;
                                 bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2;
 
-                                scriptEng.operands[i] = oobP1 && oobP2 && oobP3 && oobP4;
+                                scriptEng.operands[i] = oobP1 && oobP2;
                             }
                             else {
                                 int boundL = xScrollOffset - OBJECT_BORDER_X3;
@@ -3753,7 +3753,7 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 
                                 bool oobP1 = scriptEng.operands[i] = x <= boundL_P1 || x >= boundR_P1 || y <= boundT_P1 || y >= boundB_P1;
                                 bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2
-                                scriptEng.operands[i] = oobP1 && oobP2 && oobP3 && oobP4;
+                                scriptEng.operands[i] = oobP1 && oobP2;
                             }
                             else {
                                 int boundL = xScrollOffset - OBJECT_BORDER_X1;
