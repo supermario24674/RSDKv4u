@@ -3682,21 +3682,10 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         break;
                     }
                     case VAR_OBJECTOUTOFBOUNDS: {
-#if !RETRO_REV00
                         int boundX1_MULTIPLAYER = -(0x200 << 16);
                         int boundX2_MULTIPLAYER = (0x200 << 16);
                         int boundX3_MULTIPLAYER = -(0x180 << 16);
                         int boundX4_MULTIPLAYER = (0x180 << 16);
-
-                        int boundY1_MULTIPLAYER = -(0x180 << 16);
-                        int boundY2_MULTIPLAYER = (0x180 << 16);
-                        int boundY3_MULTIPLAYER = -(0x100 << 16);
-                        int boundY4_MULTIPLAYER = (0x100 << 16);
-
-                        int boundY1_MULTIPLAYER = -(0x180 << 16);
-                        int boundY2_MULTIPLAYER = (0x180 << 16);
-                        int boundY3_MULTIPLAYER = -(0x100 << 16);
-                        int boundY4_MULTIPLAYER = (0x100 << 16);
 
                         int boundY1_MULTIPLAYER = -(0x180 << 16);
                         int boundY2_MULTIPLAYER = (0x180 << 16);
@@ -3764,7 +3753,7 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 scriptEng.operands[i] = x <= boundL || x >= boundR || y <= boundT || y >= boundB;
                             }
                         }
-#else
+
                         int x = objectEntityList[arrayVal].xpos >> 16;
                         int y = objectEntityList[arrayVal].ypos >> 16;
 
@@ -3774,7 +3763,6 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         int boundB = yScrollOffset + OBJECT_BORDER_Y2;
 
                         scriptEng.operands[i] = x <= boundL || x >= boundR || y <= boundT || y >= boundB;
-#endif
                         break;
                     }
                     case VAR_OBJECTSPRITESHEET: {
