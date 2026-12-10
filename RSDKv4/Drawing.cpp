@@ -31,6 +31,12 @@ int gfxDataPosition = 0;
 GFXSurface gfxSurface[SURFACE_COUNT];
 byte graphicData[GFXDATA_SIZE];
 
+float dpi         = 1;
+int32 cameraCount = 0;
+ScreenInfo screens[SCREEN_COUNT];
+CameraInfo cameras[CAMERA_COUNT];
+ScreenInfo *currentScreen = NULL;
+
 DisplaySettings displaySettings;
 bool convertTo32Bit     = false;
 bool mixFiltersOnJekyll = false;
@@ -684,6 +690,24 @@ void SetScreenDimensions(int width, int height)
 }
 
 void SetScreenSize(int width, int lineSize)
+
+    if (screenID < SCREEN_COUNT) {
+        ScreenInfo *screen = &screens[screenID];
+
+        screen->size.x   = width;
+        screen->size.y   = height & 0xFFF0;
+        screen->pitch    = (screen->size.x + 15) & 0xFFFFFFF0;
+        screen->center.x = screen->size.x >> 1;
+        screen->center.y = screen->size.y >> 1;
+
+        screen->clipBound_X1 = 0;
+        screen->clipBound_X2 = screen->size.x;
+        screen->clipBound_Y1 = 0;
+        screen->clipBound_Y2 = screen->size.y;
+
+        screen->waterDrawPos = screen->size.y;
+    }
+}
 {
     SCREEN_XSIZE        = width;
     SCREEN_CENTERX      = width / 2;
