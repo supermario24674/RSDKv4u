@@ -123,6 +123,7 @@ inline void ClearGraphicsData()
     for (int i = 0; i < SURFACE_COUNT; ++i) MEM_ZERO(gfxSurface[i]);
     gfxDataPosition = 0;
 }
+void ClearGraphicsData();
 void ClearScreen(byte index);
 void SetScreenDimensions(int width, int height);
 void SetScreenSize(int width, int lineSize);
