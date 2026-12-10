@@ -3691,13 +3691,13 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         int boundY2_MULTIPLAYER = (0x180 << 16);
                         int boundY3_MULTIPLAYER = -(0x100 << 16);
                         int boundY4_MULTIPLAYER = (0x100 << 16);
-                        
+
                         Entity *entPtr = &objectEntityList[arrayVal];
                         int x          = entPtr->xpos >> 16;
                         int y          = entPtr->ypos >> 16;
 
                         if (entPtr->priority == PRIORITY_BOUNDS_SMALL || entPtr->priority == PRIORITY_ACTIVE_SMALL) {
-                            if (stageMode == STAGEMODE_MULTIPLAYER) {
+                            if (stageMode == STAGEMODE_2P) {
                                 x = entPtr->xpos;
                                 y = entPtr->ypos;
 
@@ -3717,12 +3717,15 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 scriptEng.operands[i] = oobP1 && oobP2;
                             }
                             else {
-                                int boundL = xScrollOffset - OBJECT_BORDER_X3;
-                                int boundR = xScrollOffset + OBJECT_BORDER_X4;
-                                int boundT = yScrollOffset - OBJECT_BORDER_Y3;
-                                int boundB = yScrollOffset + OBJECT_BORDER_Y4;
+                                scriptEng.operands[i] = false;
+                                for (int c = 0; c < cameraCount; ++c) {
+                                    int boundL = camera[c].xScrollOffset - OBJECT_BORDER_X3;
+                                    int boundR = camera[c].xScrollOffset + OBJECT_BORDER_X4;
+                                    int boundT = camera[c].yScrollOffset - OBJECT_BORDER_Y3;
+                                    int boundB = camera[c].yScrollOffset + OBJECT_BORDER_Y4;
 
-                                scriptEng.operands[i] = x <= boundL || x >= boundR || y <= boundT || y >= boundB;
+                                    scriptEng.operands[i] |= (x <= boundL || x >= boundR || y <= boundT || y >= boundB);
+                                }
                             }
                         }
                         else {
@@ -3739,30 +3742,24 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                                 int boundR_P2 = objectEntityList[1].xpos + boundX2_MULTIPLAYER;
                                 int boundT_P2 = objectEntityList[1].ypos + boundY1_MULTIPLAYER;
                                 int boundB_P2 = objectEntityList[1].ypos + boundY2_MULTIPLAYER;
-                                
+
                                 bool oobP1 = scriptEng.operands[i] = x <= boundL_P1 || x >= boundR_P1 || y <= boundT_P1 || y >= boundB_P1;
-                                bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2
+                                bool oobP2 = scriptEng.operands[i] = x <= boundL_P2 || x >= boundR_P2 || y <= boundT_P2 || y >= boundB_P2;
+
                                 scriptEng.operands[i] = oobP1 && oobP2;
                             }
                             else {
-                                int boundL = xScrollOffset - OBJECT_BORDER_X1;
-                                int boundR = xScrollOffset + OBJECT_BORDER_X2;
-                                int boundT = yScrollOffset - OBJECT_BORDER_Y1;
-                                int boundB = yScrollOffset + OBJECT_BORDER_Y2;
+                                scriptEng.operands[i] = false;
+                                for (int c = 0; c < cameraCount; ++c) {
+                                    int boundL = camera[c].xScrollOffset - OBJECT_BORDER_X1;
+                                    int boundR = camera[c].xScrollOffset + OBJECT_BORDER_X2;
+                                    int boundT = camera[c].yScrollOffset - OBJECT_BORDER_Y1;
+                                    int boundB = camera[c].yScrollOffset + OBJECT_BORDER_Y2;
 
-                                scriptEng.operands[i] = x <= boundL || x >= boundR || y <= boundT || y >= boundB;
+                                    scriptEng.operands[i] |= (x <= boundL || x >= boundR || y <= boundT || y >= boundB);
+                                }
                             }
                         }
-
-                        int x = objectEntityList[arrayVal].xpos >> 16;
-                        int y = objectEntityList[arrayVal].ypos >> 16;
-
-                        int boundL = xScrollOffset - OBJECT_BORDER_X1;
-                        int boundR = xScrollOffset + OBJECT_BORDER_X2;
-                        int boundT = yScrollOffset - OBJECT_BORDER_Y1;
-                        int boundB = yScrollOffset + OBJECT_BORDER_Y2;
-
-                        scriptEng.operands[i] = x <= boundL || x >= boundR || y <= boundT || y >= boundB;
                         break;
                     }
                     case VAR_OBJECTSPRITESHEET: {
@@ -3971,14 +3968,14 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                     case VAR_STAGEACTNUM: scriptEng.operands[i] = actID; break;
                     case VAR_STAGEPAUSEENABLED: scriptEng.operands[i] = pauseEnabled; break;
                     case VAR_STAGELISTSIZE: scriptEng.operands[i] = stageListCount[activeStageList]; break;
-                    case VAR_STAGENEWXBOUNDARY1: scriptEng.operands[i] = newXBoundary1; break;
-                    case VAR_STAGENEWXBOUNDARY2: scriptEng.operands[i] = newXBoundary2; break;
-                    case VAR_STAGENEWYBOUNDARY1: scriptEng.operands[i] = newYBoundary1; break;
-                    case VAR_STAGENEWYBOUNDARY2: scriptEng.operands[i] = newYBoundary2; break;
-                    case VAR_STAGECURXBOUNDARY1: scriptEng.operands[i] = curXBoundary1; break;
-                    case VAR_STAGECURXBOUNDARY2: scriptEng.operands[i] = curXBoundary2; break;
-                    case VAR_STAGECURYBOUNDARY1: scriptEng.operands[i] = curYBoundary1; break;
-                    case VAR_STAGECURYBOUNDARY2: scriptEng.operands[i] = curYBoundary2; break;
+                    case VAR_STAGENEWXBOUNDARY1: scriptEng.operands[i] = camera[0].newXBoundary1; break;
+                    case VAR_STAGENEWXBOUNDARY2: scriptEng.operands[i] = camera[0].newXBoundary2; break;
+                    case VAR_STAGENEWYBOUNDARY1: scriptEng.operands[i] = camera[0].newYBoundary1; break;
+                    case VAR_STAGENEWYBOUNDARY2: scriptEng.operands[i] = camera[0].newYBoundary2; break;
+                    case VAR_STAGECURXBOUNDARY1: scriptEng.operands[i] = camera[0].curXBoundary1; break;
+                    case VAR_STAGECURXBOUNDARY2: scriptEng.operands[i] = camera[0].curXBoundary2; break;
+                    case VAR_STAGECURYBOUNDARY1: scriptEng.operands[i] = camera[0].curYBoundary1; break;
+                    case VAR_STAGECURYBOUNDARY2: scriptEng.operands[i] = camera[0].curYBoundary2; break;
                     case VAR_STAGEDEFORMATIONDATA0: scriptEng.operands[i] = bgDeformationData0[arrayVal]; break;
                     case VAR_STAGEDEFORMATIONDATA1: scriptEng.operands[i] = bgDeformationData1[arrayVal]; break;
                     case VAR_STAGEDEFORMATIONDATA2: scriptEng.operands[i] = bgDeformationData2[arrayVal]; break;
@@ -3988,22 +3985,23 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                     case VAR_STAGEMIDPOINT: scriptEng.operands[i] = tLayerMidPoint; break;
                     case VAR_STAGEPLAYERLISTPOS: scriptEng.operands[i] = playerListPos; break;
                     case VAR_STAGEDEBUGMODE: scriptEng.operands[i] = debugMode; break;
-                    case VAR_STAGEENTITYPOS: scriptEng.operands[i] = objectEntityPos; break;
-                    case VAR_SCREENCAMERAENABLED: scriptEng.operands[i] = cameraEnabled; break;
-                    case VAR_SCREENCAMERATARGET: scriptEng.operands[i] = cameraTarget; break;
-                    case VAR_SCREENCAMERASTYLE: scriptEng.operands[i] = cameraStyle; break;
-                    case VAR_SCREENCAMERAX: scriptEng.operands[i] = cameraXPos; break;
-                    case VAR_SCREENCAMERAY: scriptEng.operands[i] = cameraYPos; break;
+                    case VAR_STAGEENTITYPOS: scriptEng.operands[i] = objectEntityPos; break;       
+                    // for some reason v5U has currentCamera here?? they kinda break tho... but i mean origins uses camera[] anyway
+                    case VAR_SCREENCAMERAENABLED: scriptEng.operands[i] = camera[0].enabled; break;
+                    case VAR_SCREENCAMERATARGET: scriptEng.operands[i] = camera[0].target; break;
+                    case VAR_SCREENCAMERASTYLE: scriptEng.operands[i] = camera[0].style; break;
+                    case VAR_SCREENCAMERAX: scriptEng.operands[i] = camera[0].xpos; break;
+                    case VAR_SCREENCAMERAY: scriptEng.operands[i] = camera[0].ypos; break;
                     case VAR_SCREENDRAWLISTSIZE: scriptEng.operands[i] = drawListEntries[arrayVal].listSize; break;
                     case VAR_SCREENXCENTER: scriptEng.operands[i] = SCREEN_CENTERX; break;
                     case VAR_SCREENYCENTER: scriptEng.operands[i] = SCREEN_CENTERY; break;
                     case VAR_SCREENXSIZE: scriptEng.operands[i] = SCREEN_XSIZE; break;
                     case VAR_SCREENYSIZE: scriptEng.operands[i] = SCREEN_YSIZE; break;
-                    case VAR_SCREENXOFFSET: scriptEng.operands[i] = xScrollOffset; break;
-                    case VAR_SCREENYOFFSET: scriptEng.operands[i] = yScrollOffset; break;
-                    case VAR_SCREENSHAKEX: scriptEng.operands[i] = cameraShakeX; break;
-                    case VAR_SCREENSHAKEY: scriptEng.operands[i] = cameraShakeY; break;
-                    case VAR_SCREENADJUSTCAMERAY: scriptEng.operands[i] = cameraAdjustY; break;
+                    case VAR_SCREENXOFFSET: scriptEng.operands[i] = camera[0].xScrollOffset; break;
+                    case VAR_SCREENYOFFSET: scriptEng.operands[i] = camera[0].yScrollOffset; break;
+                    case VAR_SCREENSHAKEX: scriptEng.operands[i] = camera[0].shakeX; break;
+                    case VAR_SCREENSHAKEY: scriptEng.operands[i] = camera[0].shakeY; break;
+                    case VAR_SCREENADJUSTCAMERAY: scriptEng.operands[i] = camera[0].adjustY; break;
                     case VAR_TOUCHSCREENDOWN: scriptEng.operands[i] = touchDown[arrayVal]; break;
                     case VAR_TOUCHSCREENXPOS: scriptEng.operands[i] = touchX[arrayVal]; break;
                     case VAR_TOUCHSCREENYPOS: scriptEng.operands[i] = touchY[arrayVal]; break;
@@ -4128,43 +4126,14 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
 #if RETRO_REV03
                     // Origins Extras
                     // Due to using regular v4, these don't support array values like origins expects, so its always screen[0]
-                    case VAR_SCREENCURRENTID: scriptEng.operands[i] = 0; break;
-                    case VAR_CAMERAENABLED:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraEnabled;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
-                    case VAR_CAMERATARGET:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraTarget;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
-                    case VAR_CAMERASTYLE:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraStyle;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
-                    case VAR_CAMERAXPOS:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraXPos;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
-                    case VAR_CAMERAYPOS:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraYPos;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
-                    case VAR_CAMERAADJUSTY:
-                        if (arrayVal == 0)
-                            scriptEng.operands[i] = cameraAdjustY;
-                        else
-                            scriptEng.operands[i] = 0;
-                        break;
+                    // Due to using v4u, these DO support array values like origins expects, so it can be any camera!!
+                    case VAR_SCREENCURRENTID: scriptEng.operands[i] = currentCamera; break;
+                    case VAR_CAMERAENABLED: scriptEng.operands[i] = camera[arrayVal].enabled; break;
+                    case VAR_CAMERATARGET: scriptEng.operands[i] = camera[arrayVal].target; break;
+                    case VAR_CAMERASTYLE: scriptEng.operands[i] = camera[arrayVal].style; break;
+                    case VAR_CAMERAXPOS: scriptEng.operands[i] = camera[arrayVal].xpos; break;
+                    case VAR_CAMERAYPOS: scriptEng.operands[i] = camera[arrayVal].ypos; break;
+                    case VAR_CAMERAADJUSTY: scriptEng.operands[i] = camera[arrayVal].adjustY; break;
 #endif
 
 #if RETRO_USE_HAPTICS
@@ -6413,6 +6382,22 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         bgmVolume = scriptEng.operands[i];
                         SetGameVolumes(bgmVolume, sfxVolume);
                         break;
+
+                    // Camera
+                    case VAR_CAMERA_DIRECTION: scriptEng.operands[i] = camera[arrayVal].direction; break;
+                    // Optimisation by merging them all maybe
+                    case VAR_CAMERA_DRAWLAYER0DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER1DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER2DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER3DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER4DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER5DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER6DIRECTION:
+                    case VAR_CAMERA_DRAWLAYER7DIRECTION:
+                        if (arrayVal < DRAWLAYER_COUNT)
+                            scriptEng.operands[i] = camera[arrayVal].layerDir[scriptCode[scriptCodePtr - 1] - VAR_CAMERA_DRAWLAYER0DIRECTION];
+                        break;
+                    
 #if RETRO_REV00
                     case VAR_ENGINEPLATFORMID: break;
 #endif
@@ -6420,8 +6405,6 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
 #if !RETRO_REV00
                     case VAR_ENGINEDEVICETYPE: break;
 #endif
-
-#if RETRO_REV03
                     // Origins Extras
                     // Due to using regular v4, these don't support array values like origins expects, so its always screen[0]
                     case VAR_SCREENCURRENTID: break;
@@ -6449,7 +6432,6 @@ void ProcessScript(int scriptCodeStart, int jumpTableStart, byte scriptEvent)
                         if (arrayVal == 0)
                             cameraAdjustY = scriptEng.operands[i];
                         break;
-#endif
 
 #if RETRO_USE_HAPTICS
                     case VAR_HAPTICSENABLED: Engine.hapticsEnabled = scriptEng.operands[i]; break;
