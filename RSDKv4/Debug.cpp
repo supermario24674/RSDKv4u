@@ -9,7 +9,7 @@ void PrintLog(const char *msg, ...)
 {
 #ifndef RETRO_DISABLE_LOG
     if (engineDebugMode || Engine.consoleEnabled) {
-        char buffer[0x100];
+        char buffer[0x400];
 
         // make the full string
         va_list args;
@@ -25,7 +25,7 @@ void PrintLog(const char *msg, ...)
         }
 
         if (engineDebugMode) {
-            char pathBuffer[0x100];
+            char pathBuffer[0x400];
 #if RETRO_PLATFORM == RETRO_UWP
             if (!usingCWD)
                 sprintf(pathBuffer, "%s/log.txt", getResourcesPath());
@@ -60,7 +60,7 @@ void PrintLog(const ushort *msg)
             printf("\n");
 
         if (engineDebugMode) {
-            char pathBuffer[0x100];
+            char pathBuffer[0x400];
 #if RETRO_PLATFORM == RETRO_UWP
             if (!usingCWD)
                 sprintf(pathBuffer, "%s/log.txt", getResourcesPath());
