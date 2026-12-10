@@ -92,8 +92,10 @@ int globalObjCount     = 0;
 
 void InitFirstStage(void)
 {
-    xScrollOffset = 0;
-    yScrollOffset = 0;
+    for (int c = 0; c < DEFAULT_CAMERA_COUNT; ++c) {
+        camera[c].xScrollOffset = 0;
+        camera[c].yScrollOffset = 0;
+    }
     StopMusic(true);
     StopAllSfx();
     ReleaseStageSfx();
@@ -110,8 +112,10 @@ void InitFirstStage(void)
 
 void InitStartingStage(int list, int stage, int player)
 {
-    xScrollOffset = 0;
-    yScrollOffset = 0;
+    for (int c = 0; c < DEFAULT_CAMERA_COUNT; ++c) {
+        camera[c].xScrollOffset = 0;
+        camera[c].yScrollOffset = 0;
+    }
     StopMusic(true);
     StopAllSfx();
     ReleaseStageSfx();
@@ -141,18 +145,21 @@ void ProcessStage(void)
             gameMenu[1].alignment        = 0;
             gameMenu[1].selectionCount   = 0;
             fadeMode                     = 0;
-            cameraEnabled                = true;
-            cameraTarget                 = -1;
-            cameraShift                  = 0;
-            cameraStyle                  = CAMERASTYLE_FOLLOW;
-            cameraXPos                   = 0;
-            cameraYPos                   = 0;
-            cameraLockedY                = 0;
-            cameraAdjustY                = 0;
-            xScrollOffset                = 0;
-            yScrollOffset                = 0;
-            cameraShakeX                 = 0;
-            cameraShakeY                 = 0;
+            cameraEnabled                = true;            for (int c = 0; c < DEFAULT_CAMERA_COUNT; ++c) {
+                camera[c].target         = -1;
+                camera[c].style          = CAMERASTYLE_FOLLOW;
+                camera[c].enabled        = true;
+                camera[c].adjustY        = 0;
+                camera[c].xScrollOffset  = 0;
+                camera[c].yScrollOffset  = 0;
+                camera[c].xpos           = 0;
+                camera[c].ypos           = 0;
+                camera[c].shakeX         = 0;
+                camera[c].shakeY         = 0;
+                camera[c].shift          = 0;
+                camera[c].lockedY        = 0;
+            }
+            currentCamera                = 0;
             vertexCount                  = 0;
             faceCount                    = 0;
             frameCounter                 = 0;
@@ -903,15 +910,17 @@ void LoadActLayout()
 
         FileRead(&stageLayouts[0].ysize, 1);
         FileRead(fileBuffer, 1); // Unused
-        curXBoundary1 = 0;
-        newXBoundary1 = 0;
-        curYBoundary1 = 0;
-        newYBoundary1 = 0;
-        curXBoundary2 = stageLayouts[0].xsize << 7;
-        curYBoundary2 = stageLayouts[0].ysize << 7;
-        waterLevel    = curYBoundary2 + 128;
-        newXBoundary2 = stageLayouts[0].xsize << 7;
-        newYBoundary2 = stageLayouts[0].ysize << 7;
+        for (int c = 0; c < DEFAULT_CAMERA_COUNT; ++c) {
+            camera[c].curXBoundary1 = 0;
+            camera[c].newXBoundary1 = 0;
+            camera[c].curYBoundary1 = 0;
+            camera[c].newYBoundary1 = 0;
+            camera[c].curXBoundary2 = stageLayouts[0].xsize << 7;
+            camera[c].curYBoundary2 = stageLayouts[0].ysize << 7;
+            camera[c].waterLevel    = camera[c].curYBoundary2 + 128;
+            camera[c].newXBoundary2 = stageLayouts[0].xsize << 7;
+            camera[c].newYBoundary2 = stageLayouts[0].ysize << 7;
+        }
 
         memset(stageLayouts[0].tiles, 0, TILELAYER_CHUNK_COUNT * sizeof(ushort));
         memset(stageLayouts[0].lineScroll, 0, 0x7FFF);
