@@ -214,11 +214,15 @@ typedef unsigned int uint;
 #define RETRO_GAMEPLATFORMID (RETRO_WIN)
 #elif RETRO_PLATFORM == RETRO_UWP
 #define RETRO_GAMEPLATFORMID (UAP_GetRetroGamePlatformId())
+#elif RETRO_PLATFORM == RETRO_SWITCH
+#define RETRO_GAMEPLATFORMID (RETRO_SWITCH)
 #else
 #error Unspecified RETRO_GAMEPLATFORMID
 #endif
-
 #endif
+
+// Amount of cameras & input slots to be created
+#define DEFAULT_LOCAL_PLAYER_COUNT (4)
 
 // Determines which revision to use (see defines below for specifics). Datafiles from REV00 and REV01 builds will not work on later revisions and vice versa.
 #ifndef RSDK_REVISION
