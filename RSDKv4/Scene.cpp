@@ -37,6 +37,11 @@ int waterDrawPos  = 0;
 int newXBoundary2 = 0;
 int newYBoundary2 = 0;
 
+Camera camera[DEFAULT_CAMERA_COUNT];
+int currentCamera = 0;
+int cameraCount   = 1;
+int &curCam       = currentCamera; // shorter name (if needed)
+
 int SCREEN_SCROLL_LEFT  = SCREEN_CENTERX - 8;
 int SCREEN_SCROLL_RIGHT = SCREEN_CENTERX + 8;
 
