@@ -577,6 +577,17 @@ void GenerateBlendLookupTable(void)
     }
 }
 
+void ClearGraphicsData()
+{
+    for (int i = 0; i < SURFACE_COUNT; ++i) MEM_ZERO(gfxSurface[i]);
+    gfxDataPosition = 0;
+    
+    for (int c = 0; c < DEFAULT_CAMERA_COUNT; ++c) {
+        for (int i = 0; i < DRAWLAYER_COUNT; ++i) camera[c].layerDir[i] = FLIP_NONE;
+        camera[c].direction = FLIP_NONE;
+    }
+}
+
 void ClearScreen(byte index)
 {
 #if RETRO_SOFTWARE_RENDER
