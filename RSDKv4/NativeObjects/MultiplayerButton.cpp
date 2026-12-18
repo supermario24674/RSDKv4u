@@ -6,12 +6,7 @@ void MultiplayerButton_Create(void *objPtr)
     self->textureCircle = LoadTexture("Data/Game/Menu/Circle.png", TEXFMT_RGBA4444);
 
     int texture            = LoadTexture("Data/Game/Menu/Intro.png", TEXFMT_RGBA4444);
-    if (Engine.gameType == GAME_SONIC2) {
-        self->meshVS           = LoadMesh("Data/Game/Models/2PVS.bin", texture);
-        self->meshVS           = LoadMesh("Data/Game/Models/VSMODE.bin", texture);
-    } else {
-        self->meshCOMPETITION           = LoadMesh("Data/Game/Models/COMPETITION.bin", texture);
-    }
+    self->meshVS           = LoadMesh("Data/Game/Models/2PVS.bin", texture);
     self->x                = 0.0;
     self->y                = 16.0;
     self->z                = 160.0;
